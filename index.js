@@ -8,7 +8,8 @@ for(var i = 0 ; i < drumno; i++){
 
         
         var key = this.innerHTML;
-        makesound(key)
+        makesound(key);
+        flash(key);
 
         
     })
@@ -18,6 +19,7 @@ for(var i = 0 ; i < drumno; i++){
 
 document.addEventListener("keydown", function(Event){
     makesound(Event.key)
+    flash(Event.key)
 })
 
 function makesound(key){
@@ -33,6 +35,15 @@ function makesound(key){
 
         }
 
+}
+
+function flash(key){
+    var active = document.querySelector("."+key);
+    active.classList.add("pressed");
+
+    setTimeout(function(){
+        active.classList.remove("pressed")
+    }, 100)
 }
 
 
